@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href='Register.css'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+</head>
+<title>Start Saving Lives </title>
+<body>
+<header>
+    <nav id="nav">
+            <div id="logo"> <a href="index.html"><h2 style="color: aliceblue;">BloodBuddy</h2></a>
+        </div>
+        <div class="header-list" id="headerl">
+            <i class="fa fa-times" onclick="hideMenu()"></i>
+            <ul>
+                <li><a href="help.html">Get Help</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="index.html#vol-sect">Volunteer</a></li>
+                <li><a href="index.html#about-us">About Us</a></li>
+            </ul>
+        </div>
+        <i class="fa fa-bars" onclick="showMenu()"></i>
+    </nav>
+</header>
+
+<div class="inner">
+    <div class="photo">
+        <img src="./Images/regphoto.png">
+    </div>
+    <div class="user-form">
+        <h1>Start Saving Lives</h1>
+        <form id="registerForm">
+            <div class="field-group">
+                <i class="fas fa-user icon"></i>
+                <input type="text" placeholder="Full Name" id="name" required>
+            </div>
+            <div class="field-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" placeholder="Email Address" id="email" required>
+            </div>
+            <div class="field-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" placeholder="Create Password" id="password_data" required>
+                <div class="password-strength">
+                    <div class="strength-meter">
+                        <div class="meter-section"></div>
+                        <div class="meter-section"></div>
+                        <div class="meter-section"></div>
+                    </div>
+                    <p class="strength-text">Password strength: <span>Weak</span></p>
+                </div>
+            </div>
+            <div class="password-requirements">
+                <p>Password must contain:</p>
+                <ul>
+                    <li id="length">At least 8 characters</li>
+                    <li id="uppercase">One uppercase letter</li>
+                    <li id="lowercase">One lowercase letter</li>
+                    <li id="number">One number</li>
+                    <li id="special">One special character</li>
+                </ul>
+            </div>
+            <div id="message" class="message-box"></div>
+            <div class="action-btn">
+                <button type="submit" class="btn primary">Create Account</button>
+                <button type="button" class="btn" onclick="window.location.href='donation-form.html'">Skip to Donation</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="./api-client.js"></script>
+<script src="./Register.js"></script>
+<script>
+    // Handle form submission
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password_data').value;
+        const messageDiv = document.getElementById('message');
+        
+        messageDiv.textContent = 'Registering...';
+        messageDiv.style.color = 'blue';
+        
+        try {
+            const result = await bloodBuddyAPI.register({
+                name: name,
+                email: email,
+                password: password
+            });
+            
+            if (result.success) {
+                messageDiv.textContent = 'Registration successful! Redirecting to donation form...';
+                messageDiv.style.color = 'green';
+                setTimeout(() => {
+                    window.location.href = 'donation-form.html';
+                }, 1500);
+            } else {
+                messageDiv.textContent = result.message || 'Registration failed';
+                messageDiv.style.color = 'red';
+            }
+        } catch (error) {
+            messageDiv.textContent = error.message || 'An error occurred. Please try again.';
+            messageDiv.style.color = 'red';
+            console.error('Registration error:', error);
+        }
+    });
+</script>
+<script>
+    var headerl = document.getElementById("headerl");
+    var nav = document.getElementById("nav");
+
+    function showMenu() {
+        headerl.style.right = "0";
+    }
+
+    function hideMenu() {
+        headerl.style.right = "-250px";
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+    });
+</script>
+</body>
+</html>
